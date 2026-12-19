@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Classes with Franklin | All Ages & All Levels</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-dark: #152a45;
+      --accent: #e09f3e;
+      --accent-hover: #c98a2c;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      margin-left: 12px;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 88px 0 96px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.2;
+      max-width: 780px;
+      margin: 0 auto 20px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #dbeafe;
+      max-width: 660px;
+      margin: 0 auto 32px;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-icon {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Levels Strip */
+    .alt-bg {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .levels-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .level-pill {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    /* Contact / CTA */
+    .cta-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 56px 32px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: #dbeafe;
+      max-width: 580px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .contact-note {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+
+      .hero {
+        padding: 64px 0 72px;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">English with Franklin</a>
+      <nav class="nav-links">
+        <a href="#approach">Approach</a>
+        <a href="#levels">Ages &amp; Levels</a>
+        <a href="#contact" class="btn btn-sm">Book a Class</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">All Ages &bull; All Levels (A1–C2)</span>
+      <h1>Dynamic English Lessons Tailored to Your Goals &amp; Style</h1>
+      <p>
+        Whether you are learning English for the first time, preparing for an exam,
+        advancing your career, or helping your child build confidence, every lesson is
+        adapted to how you learn best.
+      </p>
+      <div>
+        <a href="#contact" class="btn">Book a Trial Lesson</a>
+        <a href="#approach" class="btn btn-outline">How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaching Approach -->
+  <section id="approach">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Learn With Me?</h2>
+        <p>No rigid, one-size-fits-all textbooks. Every session is engaging, practical, and built around you.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">&#9889;</div>
+          <h3>Dynamic &amp; Engaging Lessons</h3>
+          <p>
+            Interactive activities, real-world conversations, and varied exercises keep
+            every class energetic and motivating so you make steady progress without getting bored.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127919;</div>
+          <h3>Tailored to Your Goals</h3>
+          <p>
+            From everyday conversation and travel to business communication, job interviews,
+            and exam preparation, your lesson plan focuses on what matters most to you.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#129513;</div>
+          <h3>Adapted to Your Learning Style</h3>
+          <p>
+            Visual, auditory, structured, or conversation-first—lessons are paced and designed
+            to match the way you naturally absorb and remember English.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ages & Levels -->
+  <section id="levels" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2>For All Age Groups &amp; English Levels</h2>
+        <p>Supportive, clear instruction from absolute beginners to advanced speakers.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Kids &amp; Young Learners</h3>
+          <p>
+            Fun, structured sessions that build vocabulary, pronunciation, and natural
+            confidence through age-appropriate activities and games.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Teens &amp; Students</h3>
+          <p>
+            School support, speaking fluency, and targeted exam practice designed to help
+            students participate actively and reach their academic goals.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Adults &amp; Professionals</h3>
+          <p>
+            Practical English for work, travel, interviews, and daily life—focused on real
+            communication you can use immediately.
+          </p>
+        </div>
+      </div>
+
+      <div class="levels-row" aria-label="English levels taught">
+        <span class="level-pill">A0 – Complete Beginner</span>
+        <span class="level-pill">A1 – Beginner</span>
+        <span class="level-pill">A2 – Elementary</span>
+        <span class="level-pill">B1 – Intermediate</span>
+        <span class="level-pill">B2 – Upper-Intermediate</span>
+        <span class="level-pill">C1 – Advanced</span>
+        <span class="level-pill">C2 – Proficiency</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Booking CTA -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to Start Speaking With Confidence?</h2>
+        <p>
+          Get in touch to schedule your first lesson or ask about availability,
+          pricing, and a personalized study plan.
+        </p>
+        <div class="contact-methods">
+          <!-- Replace the email address or booking link below with your real details -->
+          <a href="mailto:englishwithfranklin@sofiaruiz.org?subject=English%20Classes%20Inquiry" class="btn">
+            Email Me
+          </a>
+          <a href="https://cal.com/franklin-folayan-zcc4hb" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Schedule Online
+          </a>
+        </div>
+        <p class="contact-note">
+          Online lessons available &bull; Flexible scheduling for all time zones
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 English with Franklin. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
